@@ -1,0 +1,26 @@
+# Open3D ICP Fallback Native
+
+This project exports `ClevisOpen3dIcpFallback.dll` for Open3D ICP fallback.
+
+## Build prerequisites
+
+- Visual Studio 2022 C++ toolset (`v143`)
+- Open3D C++ SDK (headers and import library)
+
+Set MSBuild properties before build:
+
+- `Open3DIncludeDir` = Open3D header directory (contains `open3d/Open3D.h`)
+- `Open3DLibDir` = Open3D import library directory (contains `Open3D.lib`)
+- `Open3DBinDir` = Open3D runtime DLL directory (optional, copied after build)
+
+## Build example
+
+```powershell
+msbuild .\Clevis.Open3dIcpFallbackNative\Clevis.Open3dIcpFallbackNative.vcxproj /t:Build /p:Configuration=Release;Platform=x64;Open3DIncludeDir="<Open3D include>";Open3DLibDir="<Open3D lib>";Open3DBinDir="<Open3D bin>"
+```
+
+Build outputs are generated under:
+
+- `Clevis.Open3dIcpFallbackNative\bin\Release\`
+
+To integrate with Clevis, copy `ClevisOpen3dIcpFallback.dll` and required runtime dependencies (for example `Open3D.dll`, `tbb12.dll`) into `Clevis.Api/Libs/Open3dIcpFallback/`.
