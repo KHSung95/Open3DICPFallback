@@ -24,3 +24,7 @@ Build outputs are generated under:
 - `Clevis.Open3dIcpFallbackNative\bin\Release\`
 
 To integrate with Clevis, copy `ClevisOpen3dIcpFallback.dll` and required runtime dependencies (for example `Open3D.dll`, `tbb12.dll`) into `Clevis.Api/Libs/Open3dIcpFallback/`.
+
+## Initial transform behavior
+
+`ClevisOpen3dIcp_EstimatePointCloudShift` consumes the provided initial transform as the ICP start transform and returns `delta_transform = final_transform * inverse(initial_transform)`.
