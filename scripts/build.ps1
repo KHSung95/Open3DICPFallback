@@ -58,5 +58,25 @@ if (-not (Test-Path $outputDll)) {
     throw "Build completed but output DLL is missing: $outputDll"
 }
 
+$requiredDlls = @(
+    "ClevisOpen3dIcpFallback.dll",
+    "Open3D.dll",
+    "tbb12.dll"
+)
+
+foreach ($name in $requiredDlls) {
+    $dllPath = Join-Path $outputDir $name
+    if (-not (Test-Path $dllPath)) {
+        throw "Required runtime DLL is missing after build: $dllPath"
+    }
+
+    $zipPath = "$dllPath.zip"
+    if (Test-Path $zipPath) {
+        Remove-Item $zipPath -Force
+    }
+
+    Compress-Archive -Path $dllPath -DestinationPath $zipPath -CompressionLevel Optimal
+}
+
 Write-Host "Build completed. Output directory: $outputDir"
 Write-Output $outputDir

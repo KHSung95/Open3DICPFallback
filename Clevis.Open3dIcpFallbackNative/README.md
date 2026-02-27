@@ -23,7 +23,13 @@ Build outputs are generated under:
 
 - `Clevis.Open3dIcpFallbackNative\bin\Release\`
 
-To integrate with Clevis, copy `ClevisOpen3dIcpFallback.dll` and required runtime dependencies (for example `Open3D.dll`, `tbb12.dll`) into `Clevis.Api/Libs/Open3dIcpFallback/`.
+The build script also generates zip artifacts for runtime-only extraction:
+
+- `ClevisOpen3dIcpFallback.dll.zip`
+- `Open3D.dll.zip`
+- `tbb12.dll.zip`
+
+To integrate with Clevis, copy the zip artifacts into `Clevis.Api/Libs/Open3dIcpFallback/`.
 
 ## Initial transform behavior
 

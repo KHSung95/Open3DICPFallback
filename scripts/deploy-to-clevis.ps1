@@ -20,9 +20,9 @@ if (-not (Test-Path $sourceDir)) {
 New-Item -ItemType Directory -Path $targetDir -Force | Out-Null
 
 $required = @(
-    "ClevisOpen3dIcpFallback.dll",
-    "Open3D.dll",
-    "tbb12.dll"
+    "ClevisOpen3dIcpFallback.dll.zip",
+    "Open3D.dll.zip",
+    "tbb12.dll.zip"
 )
 
 foreach ($name in $required) {
